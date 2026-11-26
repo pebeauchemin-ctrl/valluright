@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/advisor/accept/$inviteId")({
-  head: () => ({ meta: [{ title: "Accept advisor invitation — ValuRight.ai" }] }),
+  head: () => ({ meta: [{ title: "Accept advisor invitation — ValuRight.ai" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: AcceptAdvisorInvite,
 });
 

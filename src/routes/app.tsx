@@ -24,7 +24,7 @@ import { useBusiness } from "@/lib/business";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/app")({
-  head: () => ({ meta: [{ title: "Dashboard — ValuRight.ai" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — ValuRight.ai" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: AppLayout,
 });
 

@@ -4,7 +4,7 @@ import { Mountain } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Reset password — ValuRight.ai" }] }),
+  head: () => ({ meta: [{ title: "Reset password — ValuRight.ai" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: ResetPasswordPage,
 });
 

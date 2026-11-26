@@ -12,7 +12,7 @@ type Mode = "signin" | "signup" | "forgot";
 type AuthSearch = { mode?: Mode; plan?: string; redirect?: string };
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Sign in — ValuRight.ai" }] }),
+  head: () => ({ meta: [{ title: "Sign in — ValuRight.ai" }, { name: "robots", content: "noindex, nofollow" }] }),
   validateSearch: (search: Record<string, unknown>): AuthSearch => ({
     mode: search.mode === "signup" || search.mode === "forgot" ? search.mode : undefined,
     plan: typeof search.plan === "string" ? search.plan : undefined,

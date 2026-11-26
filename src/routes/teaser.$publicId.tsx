@@ -57,7 +57,7 @@ type PublicTeaserPayload = {
 };
 
 export const Route = createFileRoute("/teaser/$publicId")({
-  head: () => ({ meta: [{ title: "Confidential Business Profile — ValuRight.ai" }] }),
+  head: () => ({ meta: [{ title: "Confidential Business Profile — ValuRight.ai" }, { name: "robots", content: "noindex, nofollow" }] }),
   loader: async ({ params }) => {
     const { data, error } = await (
       supabase as unknown as {
