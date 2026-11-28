@@ -17,6 +17,7 @@ import { Route as WhatIsMyInsuranceAgencyWorthRouteImport } from './routes/what-
 import { Route as WhatIsMyHvacBusinessWorthRouteImport } from './routes/what-is-my-hvac-business-worth'
 import { Route as WhatIsMyDentalPracticeWorthRouteImport } from './routes/what-is-my-dental-practice-worth'
 import { Route as WhatIsMyBusinessWorthRouteImport } from './routes/what-is-my-business-worth'
+import { Route as WhatIsMyAccountingPracticeWorthRouteImport } from './routes/what-is-my-accounting-practice-worth'
 import { Route as ValuationCalculatorRouteImport } from './routes/valuation-calculator'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -106,6 +107,12 @@ const WhatIsMyBusinessWorthRoute = WhatIsMyBusinessWorthRouteImport.update({
   path: '/what-is-my-business-worth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhatIsMyAccountingPracticeWorthRoute =
+  WhatIsMyAccountingPracticeWorthRouteImport.update({
+    id: '/what-is-my-accounting-practice-worth',
+    path: '/what-is-my-accounting-practice-worth',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ValuationCalculatorRoute = ValuationCalculatorRouteImport.update({
   id: '/valuation-calculator',
   path: '/valuation-calculator',
@@ -337,6 +344,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/valuation-calculator': typeof ValuationCalculatorRoute
+  '/what-is-my-accounting-practice-worth': typeof WhatIsMyAccountingPracticeWorthRoute
   '/what-is-my-business-worth': typeof WhatIsMyBusinessWorthRoute
   '/what-is-my-dental-practice-worth': typeof WhatIsMyDentalPracticeWorthRoute
   '/what-is-my-hvac-business-worth': typeof WhatIsMyHvacBusinessWorthRoute
@@ -387,6 +395,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/valuation-calculator': typeof ValuationCalculatorRoute
+  '/what-is-my-accounting-practice-worth': typeof WhatIsMyAccountingPracticeWorthRoute
   '/what-is-my-business-worth': typeof WhatIsMyBusinessWorthRoute
   '/what-is-my-dental-practice-worth': typeof WhatIsMyDentalPracticeWorthRoute
   '/what-is-my-hvac-business-worth': typeof WhatIsMyHvacBusinessWorthRoute
@@ -440,6 +449,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/valuation-calculator': typeof ValuationCalculatorRoute
+  '/what-is-my-accounting-practice-worth': typeof WhatIsMyAccountingPracticeWorthRoute
   '/what-is-my-business-worth': typeof WhatIsMyBusinessWorthRoute
   '/what-is-my-dental-practice-worth': typeof WhatIsMyDentalPracticeWorthRoute
   '/what-is-my-hvac-business-worth': typeof WhatIsMyHvacBusinessWorthRoute
@@ -494,6 +504,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unsubscribe'
     | '/valuation-calculator'
+    | '/what-is-my-accounting-practice-worth'
     | '/what-is-my-business-worth'
     | '/what-is-my-dental-practice-worth'
     | '/what-is-my-hvac-business-worth'
@@ -544,6 +555,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unsubscribe'
     | '/valuation-calculator'
+    | '/what-is-my-accounting-practice-worth'
     | '/what-is-my-business-worth'
     | '/what-is-my-dental-practice-worth'
     | '/what-is-my-hvac-business-worth'
@@ -596,6 +608,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unsubscribe'
     | '/valuation-calculator'
+    | '/what-is-my-accounting-practice-worth'
     | '/what-is-my-business-worth'
     | '/what-is-my-dental-practice-worth'
     | '/what-is-my-hvac-business-worth'
@@ -649,6 +662,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   ValuationCalculatorRoute: typeof ValuationCalculatorRoute
+  WhatIsMyAccountingPracticeWorthRoute: typeof WhatIsMyAccountingPracticeWorthRoute
   WhatIsMyBusinessWorthRoute: typeof WhatIsMyBusinessWorthRoute
   WhatIsMyDentalPracticeWorthRoute: typeof WhatIsMyDentalPracticeWorthRoute
   WhatIsMyHvacBusinessWorthRoute: typeof WhatIsMyHvacBusinessWorthRoute
@@ -719,6 +733,13 @@ declare module '@tanstack/react-router' {
       path: '/what-is-my-business-worth'
       fullPath: '/what-is-my-business-worth'
       preLoaderRoute: typeof WhatIsMyBusinessWorthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-is-my-accounting-practice-worth': {
+      id: '/what-is-my-accounting-practice-worth'
+      path: '/what-is-my-accounting-practice-worth'
+      fullPath: '/what-is-my-accounting-practice-worth'
+      preLoaderRoute: typeof WhatIsMyAccountingPracticeWorthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/valuation-calculator': {
@@ -1106,6 +1127,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   ValuationCalculatorRoute: ValuationCalculatorRoute,
+  WhatIsMyAccountingPracticeWorthRoute: WhatIsMyAccountingPracticeWorthRoute,
   WhatIsMyBusinessWorthRoute: WhatIsMyBusinessWorthRoute,
   WhatIsMyDentalPracticeWorthRoute: WhatIsMyDentalPracticeWorthRoute,
   WhatIsMyHvacBusinessWorthRoute: WhatIsMyHvacBusinessWorthRoute,
