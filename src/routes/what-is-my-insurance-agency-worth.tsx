@@ -560,6 +560,13 @@ function InsuranceAgencyWorthLanding() {
           </Link>
           .
         </p>
+        <p>
+          Own an accounting or tax practice instead? See{" "}
+          <Link to="/what-is-my-accounting-practice-worth" className={LINK_CLS}>
+            what an accounting practice is worth
+          </Link>
+          .
+        </p>
       </Section>
 
       <Section eyebrow="Get ready" title="What a buyer will ask for">

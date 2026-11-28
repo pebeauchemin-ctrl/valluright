@@ -102,6 +102,8 @@ function Landing() {
                 <a href="/what-is-my-insurance-agency-worth" className="font-semibold text-accent hover:underline">Insurance agency worth</a>{" · "}
                 <a href="/what-is-my-mobile-home-park-worth" className="font-semibold text-accent hover:underline">Mobile home park worth</a>
                 {" · "}
+                <a href="/what-is-my-accounting-practice-worth" className="font-semibold text-accent hover:underline">Accounting practice worth</a>
+                {" · "}
                 <a href="/guides/exit-readiness" className="font-semibold text-accent hover:underline">Exit readiness &amp; Health Score guide</a>
               </p>
               <p className="mt-5 text-xs text-muted-foreground">Software-generated planning estimate — not a certified appraisal.</p>
