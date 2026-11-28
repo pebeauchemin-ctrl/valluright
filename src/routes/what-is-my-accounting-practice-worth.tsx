@@ -13,8 +13,8 @@ const META =
   "How CPA, accounting, bookkeeping and tax practices are valued: recurring clients, " +
   "retention, fee mix, staff, owner dependence. Free range for owners 55+.";
 // Ship date: re-bump all three (JSON-LD, visible line, sitemap lastmod) on merge day if merged later.
-const SHIP_DATE_ISO = "2026-11-27";
-const SHIP_DATE_LABEL = "November 27, 2026";
+const SHIP_DATE_ISO = "2026-11-28";
+const SHIP_DATE_LABEL = "November 28, 2026";
 const LINK_CLS = "font-semibold text-accent hover:underline";
 // Page disclaimer (brief rule 7): shown once in the body; adds "accounting advice".
 const PAGE_DISCLAIMER =
