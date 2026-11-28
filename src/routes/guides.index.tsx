@@ -58,6 +58,11 @@ const GUIDES = [
     blurb: "Free planning range for mobile home park owners (tool page)",
   },
   {
+    to: "/what-is-my-accounting-practice-worth" as const,
+    title: "What is my accounting practice worth?",
+    blurb: "Free planning range for accounting practice owners (tool page)",
+  },
+  {
     to: "/guides/how-to-value-a-small-business" as const,
     title: "How to value a small business",
     blurb: "SDE, multiples, and what moves the range",
