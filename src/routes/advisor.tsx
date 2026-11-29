@@ -17,7 +17,7 @@ import { fmtCurrency } from "@/lib/format";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/advisor")({
-  head: () => ({ meta: [{ title: "Advisor workspace - ValuRight.ai" }] }),
+  head: () => ({ meta: [{ title: "Advisor workspace - ValuRight.ai" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: AdvisorWorkspace,
 });
 
