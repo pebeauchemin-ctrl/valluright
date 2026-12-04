@@ -7,17 +7,31 @@ import { VALUATION_DISCLAIMER_SHORT } from "@/components/ValuationDisclaimer";
 import { ORGANIZATION_REF } from "@/lib/site-entity";
 import { pageMeta } from "@/lib/page-meta";
 
-const articleLd = {
+const PAGE_URL = "https://valuright.ai/what-is-my-business-worth";
+const TITLE = "What Is My Business Worth? Free Planning Range | ValuRight";
+const META =
+  "Get a free planning range for your Main Street business in about 15 minutes. Health Score, what-if scenarios, and value drivers for owners 55+ — not a certified appraisal.";
+// Planned ship date (Item 20). Re-bump all three (dateModified, visible Last updated, sitemap
+// lastmod) on merge day if the page ships on a later date. datePublished stays 2026-09-09.
+const SHIP_DATE_ISO = "2026-12-04";
+const SHIP_DATE_LABEL = "December 4, 2026";
+const LINK_CLS = "font-semibold text-accent hover:underline";
+
+const webPageLd = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "WebPage",
+  "@id": `${PAGE_URL}#webpage`,
+  name: TITLE,
   headline: "What Is My Business Worth? Get a Free Planning Range",
-  description:
-    "Your business is worth a planning range, not one napkin number. ValuRight Free Preview estimates a multi-method planning range in about 15 minutes for Main Street owners 55+.",
+  description: META,
+  url: PAGE_URL,
+  inLanguage: "en-US",
+  datePublished: "2026-09-09",
+  dateModified: SHIP_DATE_ISO,
   author: ORGANIZATION_REF,
   publisher: ORGANIZATION_REF,
-  mainEntityOfPage: "https://valuright.ai/what-is-my-business-worth",
-  datePublished: "2026-09-09",
-  dateModified: "2026-09-17",
+  isPartOf: { "@id": "https://valuright.ai/#website" },
+  mainEntityOfPage: PAGE_URL,
 };
 
 const faqLd = {
@@ -116,15 +130,15 @@ export const Route = createFileRoute("/what-is-my-business-worth")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify(articleLd),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(faqLd),
+        children: JSON.stringify(webPageLd),
       },
       {
         type: "application/ld+json",
         children: JSON.stringify(breadcrumbLd),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqLd),
       },
     ],
   }),
@@ -212,7 +226,7 @@ function WorthLanding() {
                 what-if scenarios — useful homework before you talk to a CPA or broker.
               </p>
               <p className="mt-3 text-xs font-medium text-muted-foreground">
-                Last updated: September 17, 2026
+                Last updated: {SHIP_DATE_LABEL}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
