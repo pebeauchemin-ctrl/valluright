@@ -34,75 +34,68 @@ const webPageLd = {
   mainEntityOfPage: PAGE_URL,
 };
 
+// Single source for the visible FAQ and the FAQPage JSON-LD (kept 1:1).
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "How do I figure out what my small business is worth?",
+    a:
+      "Start with an honest earnings base: SDE for an owner-run shop, or EBITDA if a manager already runs it. Next, think in terms of a multiple band for your industry and size, adjust that view for risk such as owner hours and top-customer share, and cross-check with a second method such as assets, revenue, or a cap rate where it fits. The result should be a planning range, not one number.",
+  },
+  {
+    q: "How much is a business worth with $1 million in sales?",
+    a:
+      "Sales alone do not set the value of a business. Earnings quality and risk do. Two businesses with the same sales can be worth very different amounts, depending on profit, how much the company depends on the owner, customer concentration, records, and whether the cash flow will transfer to a new owner.",
+  },
+  {
+    q: "Is there a free calculator for what my business is worth?",
+    a:
+      "Yes. ValuRight Free Preview is a free business valuation calculator. It is $0, requires no credit card, and takes about 15 minutes if you have your numbers ready. It estimates a planning range from seven valuation methods. It is a planning estimate, not a certified appraisal.",
+  },
+  {
+    q: "How is the planning range calculated?",
+    a:
+      "Free Preview runs seven valuation methods appropriate to your business category, then blends a headline planning range with confidence notes. Methods are shown for context; this page does not publish secret “weights.” Risk and quality factors (including owner involvement) can move the planning range.",
+  },
+  {
+    q: "SDE or EBITDA?",
+    a:
+      "Owner-operated Main Street businesses usually start with Seller’s Discretionary Earnings (SDE). Businesses that can run with hired management lean more on EBITDA. ValuRight shows both in context.",
+  },
+  {
+    q: "What inputs matter most?",
+    a:
+      "Earnings base and quality (often SDE for owner-operated shops), owner dependence / owner hours, customer concentration, documentation and management depth, recurring or repeatable revenue where it fits, and consistent financial history. Garbage in, garbage out — review odd add-backs with your CPA.",
+  },
+  {
+    q: "Is this a certified appraisal?",
+    a:
+      "No. It is a software-generated planning estimate to help you understand a range and value drivers before you talk to a CPA, broker, or appraiser.",
+  },
+  {
+    q: "When do I need more than a free business valuation calculator?",
+    a:
+      "Use a certified appraiser, CPA, or broker when a lender, partner buyout, estate, or divorce process needs a formal opinion — for example, an SBA loan or a buy-sell that calls for an independent appraisal. ValuRight Free Preview is homework: a planning range to help you prepare. It does not replace that formal opinion, and ValuRight does not provide certified appraisals or those legal or lending valuations.",
+  },
+  {
+    q: "Free Preview vs a CPA, broker, or appraisal?",
+    a:
+      "Free Preview is homework: a planning range, Health Score, and what-if scenarios so you walk into advisor conversations with clearer questions. It does not replace a CPA, broker, attorney, or certified appraisal when a formal opinion or deal process requires one.",
+  },
+  {
+    q: "Is the $820K–$1.05M number on this page my valuation?",
+    a:
+      "No. That block is sample preview UI (illustrative) from a sample report — not your valuation and not an average of other owners. Your range comes from your inputs after you start Free Preview.",
+  },
+];
+
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Is this a certified appraisal?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. It is a software-generated planning estimate to help you understand a range and value drivers before you talk to a CPA, broker, or appraiser.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does Free Preview take?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "About 15 minutes if you have recent financials handy.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Who is it for?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Small-business owners — especially owners 55+ planning the next chapter — not Wall Street models.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "SDE or EBITDA?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Owner-operated Main Street businesses usually start with Seller’s Discretionary Earnings (SDE). Businesses that can run with hired management lean more on EBITDA. ValuRight shows both in context.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How is the planning range calculated?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Free Preview runs seven valuation methods appropriate to your business category, then blends a headline planning range with confidence notes. Methods are shown for context; this page does not publish secret “weights.” Risk and quality factors (including owner involvement) can shift multiples within industry bands.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is the $820K–$1.05M number on this page my valuation?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. That block is sample preview UI (illustrative) from a sample report — not your valuation and not an average of other owners. Your range comes from your inputs after you start Free Preview.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What inputs matter most?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Earnings base and quality (often SDE for owner-operated shops), owner dependence / owner hours, customer concentration, documentation and management depth, recurring or repeatable revenue where it fits, and consistent financial history. Garbage in, garbage out — review odd add-backs with your CPA.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Free Preview vs a CPA, broker, or appraisal?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Free Preview is homework: a planning range, Health Score, and what-if scenarios so you walk into advisor conversations with clearer questions. It does not replace a CPA, broker, attorney, or certified appraisal when a formal opinion or deal process requires one.",
-      },
-    },
-  ],
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 const breadcrumbLd = {
@@ -525,49 +518,20 @@ function WorthLanding() {
               Free Preview vs paid
             </h2>
           </div>
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-            <PlanCard
-              name="Free Preview"
-              price="$0"
-              sub="No credit card"
-              features={[
-                "All seven methods",
-                "Health Score, recommendations, what-if",
-                "Manual/CSV entry",
-              ]}
-              cta="Start your free valuation"
-              to="/auth"
-              search={{ mode: "signup" as const }}
-              highlighted
-            />
-            <PlanCard
-              name="Essentials"
-              price="$99"
-              sub="/mo"
-              features={["Adds QuickBooks/Xero"]}
-              cta="See pricing"
-              to="/pricing"
-              search={{ checkout: undefined }}
-            />
-            <PlanCard
-              name="Exit Ready"
-              price="$249"
-              sub="/mo"
-              features={["Buyer teaser, data room, advisor review"]}
-              cta="See pricing"
-              to="/pricing"
-              search={{ checkout: undefined }}
-            />
-          </div>
-          <div className="mt-8 text-center">
+          <p className="mx-auto max-w-3xl text-center text-muted-foreground leading-relaxed">
+            Free Preview is $0 (no credit card) and includes all seven methods, a Health Score,
+            recommendations, what-if, and manual or CSV entry. Essentials is $99/month and adds
+            QuickBooks/Xero. Exit Ready is $249/month and adds a buyer teaser, data room, and
+            advisor review.{" "}
             <Link
               to="/pricing"
               search={{ checkout: undefined }}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+              className="font-semibold text-accent hover:underline"
             >
-              See full pricing <ArrowRight className="h-4 w-4" />
+              See full pricing
             </Link>
-          </div>
+            .
+          </p>
         </div>
       </section>
 
@@ -661,80 +625,9 @@ function WorthLanding() {
             </h2>
           </div>
           <div className="space-y-6">
-            <Faq
-              q="Is this a certified appraisal?"
-              a="No. It is a software-generated planning estimate to help you understand a range and value drivers before you talk to a CPA, broker, or appraiser."
-            />
-            <Faq
-              q="How long does Free Preview take?"
-              a="About 15 minutes if you have recent financials handy."
-            />
-            <Faq
-              q="Who is it for?"
-              a="Small-business owners — especially owners 55+ planning the next chapter — not Wall Street models."
-            />
-            <Faq
-              q="SDE or EBITDA?"
-              a={
-                <>
-                  Owner-operated Main Street businesses usually start with Seller’s Discretionary
-                  Earnings (SDE). Businesses that can run with hired management lean more on EBITDA.
-                  ValuRight shows both in context. More:{" "}
-                  <Link
-                    to="/guides/sde-explained"
-                    className="font-semibold text-accent hover:underline"
-                  >
-                    SDE explained
-                  </Link>
-                  .
-                </>
-              }
-            />
-            <Faq
-              q="How is the planning range calculated?"
-              a={
-                <>
-                  Free Preview runs <strong>seven valuation methods</strong> appropriate to your
-                  business category, then blends a headline planning range with confidence notes.
-                  Methods are shown for context; this page does <strong>not</strong> publish secret
-                  &ldquo;weights.&rdquo; Risk and quality factors (including owner involvement) can
-                  shift multiples within industry bands. See{" "}
-                  <Link to="/methodology" className="font-semibold text-accent hover:underline">
-                    Methodology
-                  </Link>
-                  .
-                </>
-              }
-            />
-            <Faq
-              q="Is the $820K–$1.05M number on this page my valuation?"
-              a={
-                <>
-                  No. That block is <strong>sample preview UI (illustrative)</strong> from a sample
-                  report — not your valuation and not an average of other owners. Your range comes
-                  from your inputs after you start Free Preview. You can also{" "}
-                  <Link to="/demo" onClick={trackDemoClick} className="font-semibold text-accent hover:underline">
-                    see a sample report
-                  </Link>
-                  .
-                </>
-              }
-            />
-            <Faq
-              q="What inputs matter most?"
-              a="Earnings base and quality (often SDE for owner-operated shops), owner dependence / owner hours, customer concentration, documentation and management depth, recurring or repeatable revenue where it fits, and consistent financial history. Garbage in, garbage out — review odd add-backs with your CPA."
-            />
-            <Faq
-              q="Free Preview vs a CPA, broker, or appraisal?"
-              a={
-                <>
-                  Free Preview is homework: a planning range, Health Score, and what-if scenarios so
-                  you walk into advisor conversations with clearer questions. It does{" "}
-                  <strong>not</strong> replace a CPA, broker, attorney, or certified appraisal when a
-                  formal opinion or deal process requires one.
-                </>
-              }
-            />
+            {FAQS.map((f) => (
+              <Faq key={f.q} q={f.q} a={f.a} />
+            ))}
           </div>
         </div>
       </section>
@@ -953,62 +846,6 @@ function Faq({ q, a }: { q: string; a: React.ReactNode }) {
     <div className="rounded-xl border border-border bg-card p-5">
       <h3 className="font-display text-lg font-semibold text-primary">{q}</h3>
       <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>
-    </div>
-  );
-}
-
-function PlanCard({
-  name,
-  price,
-  sub,
-  features,
-  cta,
-  to,
-  search,
-  highlighted,
-}: {
-  name: string;
-  price: string;
-  sub: string;
-  features: string[];
-  cta: string;
-  to: "/auth" | "/pricing";
-  search: { mode: "signup" } | { checkout: undefined };
-  highlighted?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-xl border p-6 ${
-        highlighted
-          ? "border-accent bg-card shadow-lg ring-2 ring-accent/20"
-          : "border-border bg-card"
-      }`}
-    >
-      <h3 className="font-display text-xl font-semibold text-primary">{name}</h3>
-      <div className="mt-4 flex items-baseline gap-1">
-        <span className="font-display text-3xl font-semibold text-primary">{price}</span>
-        <span className="text-sm text-muted-foreground">{sub}</span>
-      </div>
-      <ul className="mt-5 space-y-2 text-sm text-foreground">
-        {features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2">
-            <span className="mt-1 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
-            {feature}
-          </li>
-        ))}
-      </ul>
-      <Link
-        to={to}
-        search={search}
-        onClick={to === "/auth" ? trackSignupStart : undefined}
-        className={`mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold transition ${
-          highlighted
-            ? "bg-accent text-accent-foreground hover:bg-accent/90"
-            : "border border-border bg-card text-foreground hover:border-accent hover:text-accent"
-        }`}
-      >
-        {cta} <ArrowRight className="h-4 w-4" />
-      </Link>
     </div>
   );
 }
