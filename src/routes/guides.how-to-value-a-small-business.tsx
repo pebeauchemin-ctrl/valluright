@@ -234,7 +234,11 @@ function HowToValueGuide() {
           >
             how a mobile home park is valued
           </Link>
-          . Own an accounting, CPA, bookkeeping or tax practice? See{" "}
+          . For a step-by-step{" "}
+          <Link to="/what-is-my-mobile-home-park-worth" className="font-semibold text-accent hover:underline">
+            mobile home park valuation
+          </Link>
+          , see the park page. Own an accounting, CPA, bookkeeping or tax practice? See{" "}
           <Link
             to="/what-is-my-accounting-practice-worth"
             className="font-semibold text-accent hover:underline"

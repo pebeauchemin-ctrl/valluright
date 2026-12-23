@@ -8,12 +8,12 @@ import { ORGANIZATION_REF } from "@/lib/site-entity";
 import { pageMeta } from "@/lib/page-meta";
 
 const PAGE_URL = "https://valuright.ai/what-is-my-mobile-home-park-worth";
-const TITLE = "What Is My Mobile Home Park Worth? Free Planning Range | ValuRight";
+const TITLE = "Mobile Home Park Valuation: What Is My Park Worth?";
 const META =
-  "How mobile home parks are valued: NOI and cap rate, lot rent, occupancy, park-owned homes, utilities and infrastructure. Free range for owners 55+.";
+  "Mobile home park valuation for owners 55+: NOI and cap rate, lot rent, occupancy, park-owned homes and utilities. Free planning range in 15 minutes.";
 // Ship date: re-bump all three (JSON-LD, visible line, sitemap lastmod) on merge day if merged later.
-const SHIP_DATE_ISO = "2026-11-25";
-const SHIP_DATE_LABEL = "November 25, 2026";
+const SHIP_DATE_ISO = "2026-12-23";
+const SHIP_DATE_LABEL = "December 23, 2026";
 const LINK_CLS = "font-semibold text-accent hover:underline";
 // Page disclaimer (brief rule 7): shown once in the body.
 const PAGE_DISCLAIMER =
@@ -35,7 +35,7 @@ const webPageLd = {
   description: META,
   url: PAGE_URL,
   inLanguage: "en-US",
-  datePublished: SHIP_DATE_ISO,
+  datePublished: "2026-11-25",
   dateModified: SHIP_DATE_ISO,
   author: ORGANIZATION_REF,
   publisher: ORGANIZATION_REF,
@@ -67,12 +67,16 @@ const FAQS: { q: string; a: string }[] = [
     a: "It depends on net operating income and risk. Most stabilized parks are valued on NOI divided by a market cap rate. Occupancy, lot rent, park-owned homes, utilities and infrastructure condition then move the range up or down.",
   },
   {
-    q: "How do you value a mobile home park?",
-    a: "Start with the rent roll and three years of financials, then build a true NOI that includes a manager cost, real repairs and reserves. Divide by a cap rate that fits the park's risk and adjust for utilities, infrastructure and how well it runs without you.",
+    q: "How is a mobile home park valuation done?",
+    a: "A mobile home park valuation starts with net operating income divided by a market cap rate, then adjusts for occupancy, park-owned homes, utilities and infrastructure. Start with the rent roll and three years of financials, then build a true NOI that includes a manager cost, real repairs and reserves. Divide by a cap rate that fits the park's risk and adjust for utilities, infrastructure and how well it runs without you.",
   },
   {
     q: "What is a good cap rate for a mobile home park?",
     a: "We don't publish cap rates. They change with interest rates, location, park size, utility setup and condition. Get current figures from a broker, lender or appraiser who works with manufactured housing communities.",
+  },
+  {
+    q: "Is there a mobile home park valuation calculator?",
+    a: "Simple calculators divide NOI by one cap rate. ValuRight Free Preview asks about lot rent, occupancy, park-owned homes, utilities and your role, then gives a planning range from seven methods in about 15 minutes. It is not a certified appraisal.",
   },
   {
     q: "Are park-owned homes valued the same as lot rent?",
@@ -274,10 +278,10 @@ function MobileHomeParkWorthLanding() {
                 A mobile home park is usually worth its net operating income (lot rent and other
                 income minus real operating costs) divided by a market cap rate, then adjusted for
                 occupancy, park-owned homes, utility setup, infrastructure condition and how much
-                the park depends on you. This page is for owners of a mobile home park or
+                the park depends on you. That is the core of any mobile home park valuation, whether a buyer, a broker or an appraiser does it. This page is for owners of a mobile home park or
                 manufactured housing community who are thinking about selling the park, not for
                 selling a single home. ValuRight Free Preview gives you a planning range in about 15
-                minutes. It is not a certified appraisal or a guaranteed sale price.
+                minutes. It is not a certified appraisal or a guaranteed sale price. Older listings and buyers may call it a trailer park; the valuation works the same way.
               </p>
               <p className="mt-3 text-xs font-medium text-muted-foreground">
                 Last updated: {SHIP_DATE_LABEL}
@@ -299,6 +303,9 @@ function MobileHomeParkWorthLanding() {
                   See a sample
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Works like a mobile home park valuation calculator, but uses seven methods and gives a range, not one number.
+              </p>
               <p className="mt-5 text-xs text-muted-foreground">
                 Planning estimate for mobile home park owners 55+. Not a certified appraisal, not
                 tax or legal advice, and not a guaranteed sale price.
@@ -350,7 +357,7 @@ function MobileHomeParkWorthLanding() {
       <div id="how-to-value">
         <Section
           eyebrow="How to value a mobile home park"
-          title="How to value a mobile home park: 5 steps"
+          title="Mobile home park valuation in 5 steps"
           alt
         >
           <ol className="list-decimal space-y-3 pl-5">
@@ -471,7 +478,7 @@ function MobileHomeParkWorthLanding() {
         </p>
       </Section>
 
-      <Section eyebrow="Value drivers" title="What moves a mobile home park's value">
+      <Section eyebrow="Value drivers" title="What factors affect mobile home park valuation">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
